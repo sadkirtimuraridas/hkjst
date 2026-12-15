@@ -1,0 +1,314 @@
+/* Responsive layout rules */
+
+@media (max-width: 1100px) {
+  :root {
+    --container-gutter: 24px;
+  }
+
+  .header-inner {
+    gap: 18px;
+  }
+
+  .nav-list {
+    gap: 14px;
+  }
+
+  .nav-link {
+    font-size: 0.73rem;
+  }
+
+  .brand-name {
+    font-size: 1rem;
+  }
+
+  .brand-subtitle {
+    font-size: 0.62rem;
+  }
+}
+
+@media (max-width: 900px) {
+  /* backdrop-filter on a sticky header creates a containing block for
+     fixed descendants in several mobile browsers. Keep the mobile menu
+     viewport-fixed by disabling that effect at this breakpoint. */
+  .site-header {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+
+  .header-inner {
+    min-height: 78px;
+  }
+
+  .menu-toggle {
+    display: inline-flex;
+    width: 46px;
+    height: 46px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    margin-left: auto;
+    border: 1px solid var(--color-border);
+    border-radius: 50%;
+    background: transparent;
+  }
+
+  .menu-toggle span {
+    display: block;
+    width: 19px;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--color-primary);
+    transition: transform var(--transition-fast), opacity var(--transition-fast);
+  }
+
+  .menu-toggle[aria-expanded="true"] span:first-child {
+    transform: translateY(7px) rotate(45deg);
+  }
+
+  .menu-toggle[aria-expanded="true"] span:nth-child(2) {
+    opacity: 0;
+  }
+
+  .menu-toggle[aria-expanded="true"] span:last-child {
+    transform: translateY(-7px) rotate(-45deg);
+  }
+
+  .primary-navigation {
+    z-index: 1001;
+    /* Use a fixed, independently scrollable panel. This avoids mobile
+       browsers trapping touch scroll when the page body is scroll-locked. */
+    position: fixed;
+    top: 78px;
+    right: 0;
+    left: 0;
+    display: none;
+    height: auto;
+    /* Fit the menu to its links; scroll only when it exceeds the viewport. */
+    max-height: calc(100vh - 78px);
+    max-height: calc(100dvh - 78px);
+    overflow-x: hidden;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-y: contain;
+    touch-action: pan-y;
+    padding: 14px var(--container-gutter) max(24px, env(safe-area-inset-bottom));
+    border-top: 1px solid var(--color-border);
+    background: var(--color-background);
+    box-shadow: var(--shadow-header);
+  }
+
+  .primary-navigation.is-open {
+    display: block;
+  }
+
+  .nav-list {
+    width: min(100%, var(--container-width));
+    flex-direction: column;
+    align-items: stretch;
+    gap: 2px;
+    margin-inline: auto;
+  }
+
+  .nav-list li {
+    width: 100%;
+  }
+
+  .nav-link {
+    display: flex;
+    min-height: 48px;
+    font-size: 0.9rem;
+  }
+
+  .nav-link::after {
+    right: auto;
+    bottom: 5px;
+    width: 34px;
+  }
+
+  .nav-donate-mobile {
+    display: block;
+    padding-top: 12px;
+  }
+
+  .nav-donate-mobile .button {
+    width: 100%;
+  }
+
+  .header-donate {
+    display: none;
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .footer-about {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 600px) {
+  .brand-logo { width: 50px; height: 50px; flex-basis: 50px; }
+  .brand--footer .brand-logo { width: 60px; height: 60px; flex-basis: 60px; }
+  :root {
+    --container-gutter: 20px;
+    --section-space: 64px;
+  }
+
+  body {
+    font-size: 14px;
+  }
+
+  .brand-mark {
+    width: 43px;
+    height: 43px;
+    flex-basis: 43px;
+  }
+
+  .brand-name {
+    font-size: 0.98rem;
+  }
+
+  .brand-subtitle {
+    font-size: 0.58rem;
+  }
+
+  .foundation-placeholder {
+    min-height: 330px;
+  }
+
+  .foundation-placeholder__inner {
+    padding-block: 62px;
+  }
+
+  .foundation-placeholder h1 {
+    font-size: clamp(2.35rem, 12vw, 3.5rem);
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr;
+    gap: 34px;
+    padding-block: 52px 42px;
+  }
+
+  .footer-about {
+    grid-column: auto;
+  }
+
+  .footer-bottom__inner {
+    min-height: 82px;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 5px;
+  }
+}
+
+@media (max-width: 360px) {
+  :root {
+    --container-gutter: 16px;
+  }
+
+  .brand {
+    gap: 8px;
+  }
+
+  .brand-name {
+    font-size: 0.9rem;
+  }
+
+  .brand-subtitle {
+    letter-spacing: 0.12em;
+  }
+
+  .menu-toggle {
+    width: 42px;
+    height: 42px;
+  }
+}
+
+/* Phase 2 responsive homepage layouts */
+@media (max-width: 1000px) {
+  .hero-grid { gap: 34px; }
+  .hero-visual { min-height: 460px; }
+  .hero-image-main { height: 430px; }
+  .hero-image-small { height: 205px; }
+  .activities-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .activity-card--wide { grid-column: span 2; }
+  .activity-card:not(.activity-card--wide) { display: flex; flex-direction: column; }
+  .activity-card:not(.activity-card--wide) .activity-image { min-height: 220px; }
+}
+@media (max-width: 760px) {
+  .hero { padding-top: 54px; }
+  .hero-grid, .about-grid, .donate-grid, .contact-grid { grid-template-columns: 1fr; }
+  .hero-copy { max-width: 650px; }
+  .hero-visual { width: min(100%, 560px); min-height: 480px; margin: 12px auto 0; }
+  .hero-image-main { right: 5%; width: 72%; height: 430px; }
+  .hero-image-small { width: 43%; height: 210px; }
+  .hero-seal { right: 1%; }
+  .about-grid { gap: 42px; }
+  .about-visual { width: min(100%, 440px); margin-inline: auto; }
+  .about-visual img { height: 460px; }
+  .section-heading { display: block; }
+  .section-heading .section-intro { margin-top: 16px; }
+  .donate-grid { gap: 36px; }
+  .volunteer-inner { align-items: flex-start; flex-direction: column; }
+  .gallery-grid { grid-auto-rows: 180px; }
+}
+@media (max-width: 600px) {
+  .hero { padding-bottom: 62px; }
+  .hero h1 { font-size: clamp(2.65rem, 12vw, 3.7rem); }
+  .hero-kicker { font-size: 1.15rem; }
+  .hero-actions { align-items: flex-start; flex-direction: column; gap: 18px; }
+  .hero-visual { min-height: 390px; }
+  .hero-image-main { height: 360px; }
+  .hero-image-small { height: 170px; border-width: 6px; }
+  .hero-seal { width: 88px; height: 88px; font-size: .72rem; }
+  .hero-seal strong { font-size: 1.15rem; }
+  .about-visual img { height: 390px; }
+  .image-caption { right: -6px; bottom: 20px; }
+  .mission-section { padding: 68px 0; }
+  .mission-values { gap: 12px; font-size: 1.15rem; }
+  .activities-grid { grid-template-columns: 1fr; }
+  .activity-card--wide { grid-column: auto; display: block; }
+  .activity-image, .activity-image img { min-height: 230px; max-height: 300px; }
+  .gallery-grid { grid-template-columns: 1fr 1fr; grid-auto-rows: 150px; gap: 10px; }
+  .gallery-item--tall { grid-row: span 2; }
+  .gallery-item--wide { grid-column: span 2; }
+  .donate-section { padding: 66px 0; }
+  .support-options article { padding: 17px; }
+  .contact-details > div { align-items: flex-start; }
+  .lightbox { padding: 6vh 14px; }
+  .lightbox-close { top: 10px; right: 12px; }
+}
+@media (max-width: 360px) {
+  .hero h1 { font-size: 2.45rem; }
+  .hero-visual { min-height: 330px; }
+  .hero-image-main { height: 310px; }
+  .hero-image-small { height: 145px; }
+  .gallery-grid { grid-auto-rows: 125px; }
+  .mission-values { gap: 8px; font-size: 1rem; }
+}
+
+/* Phase 3 responsive interactions */
+@media (max-width: 760px) {
+  .contact-grid { gap: 34px; }
+  .contact-details { margin-top: 26px; }
+  .contact-form { width: 100%; }
+}
+@media (max-width: 480px) {
+  .lightbox { gap: 8px; padding-inline: 10px; }
+  .lightbox img { order: 1; max-width: calc(100% - 104px); }
+  .lightbox-prev { order: 0; }
+  .lightbox-next { order: 2; }
+  .lightbox-count { order: 3; }
+}
+
+
+@media (max-width: 760px) {
+  .videos-grid { grid-template-columns: 1fr; gap: 18px; }
+}
+@media (max-width: 600px) {
+  .video-card-content { padding: 18px; }
+}
